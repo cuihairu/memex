@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  AppStream metadata for the Memex desktop client (Linux AppImage / distro
+  packaging). metadata_license describes THIS file (CC0-1.0), not the
+  program — the program is Apache-2.0 (project_license). Validated with
+  `appstreamcli validate` in the nightly packaging pipeline.
+-->
+<component type="desktop-application">
+  <id>io.github.cuihairu.memex</id>
+  <launchable type="desktop-id">memex-client.desktop</launchable>
+  <name>Memex</name>
+  <summary>LAN office messenger — zero-config direct mode, full-archive collaboration</summary>
+  <description>
+    <p>
+      Memex is a Qt-based office instant messenger for LANs. Direct mode
+      works out of the box with no server or configuration (UDP discovery,
+      peer-to-peer transfer, records kept locally); server mode adds
+      organization-wide archiving with full-text search.
+    </p>
+    <ul>
+      <li>Zero-config LAN messaging: UDP discovery, P2P transfer, local records</li>
+      <li>Collaboration mode: full message/file archiving, searchable history</li>
+      <li>Group chat, org tree, friends, file sharing built in</li>
+      <li>Tray integration with do-not-disturb and notification rules</li>
+      <li>Light/dark themes with WCAG AA contrast</li>
+    </ul>
+  </description>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>Apache-2.0</project_license>
+  <url type="homepage">https://github.com/cuihairu/memex</url>
+  <url type="bugtracker">https://github.com/cuihairu/memex/issues</url>
+  <url type="help">https://cuihairu.github.io/memex/</url>
+  <update_contact>cuihairu@users.noreply.github.com</update_contact>
+  <developer>
+    <name translate="no">cuihairu</name>
+  </developer>
+  <releases>
+    <!-- Rolling nightly channel; the nightly workflow stamps date + commit
+         into the artifact name, not into this file. -->
+    <release version="nightly" date="2026-12-02" type="development">
+      <description>
+        <p>Rolling nightly build from the main branch.</p>
+      </description>
+    </release>
+  </releases>
+  <content_rating type="oars-1.1" />
+  <provides>
+    <binary>memex-client</binary>
+  </provides>
+  <screenshots>
+    <!-- Bundled desktop faces from the docs screenshot set (shipped
+         in-repo so links resolve on the GitHub release page). -->
+    <screenshot type="default">
+      <image>https://raw.githubusercontent.com/cuihairu/memex/main/docs/src/public/screenshots/desktop-collab-light.png</image>
+      <caption>Collaboration mode — organization, groups and archive search</caption>
+    </screenshot>
+    <screenshot>
+      <image>https://raw.githubusercontent.com/cuihairu/memex/main/docs/src/public/screenshots/desktop-direct-dark.png</image>
+      <caption>Direct mode — zero-config LAN messaging, dark theme</caption>
+    </screenshot>
+  </screenshots>
+  <keywords>
+    <keyword translate="no">messenger</keyword>
+    <keyword translate="no">lan</keyword>
+    <keyword translate="no">chat</keyword>
+    <keyword translate="no">archive</keyword>
+  </keywords>
+</component>
