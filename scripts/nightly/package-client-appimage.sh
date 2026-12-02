@@ -75,7 +75,10 @@ ln -s usr/share/applications/memex-client.desktop "$APPDIR/memex-client.desktop"
 cp "$REPO_ROOT/client/app/metainfo/io.github.cuihairu.memex.metainfo.xml" \
   "$APPDIR/usr/share/metainfo/io.github.cuihairu.memex.metainfo.xml"
 if command -v appstreamcli >/dev/null 2>&1; then
-  appstreamcli validate "$APPDIR/usr/share/metainfo/io.github.cuihairu.memex.metainfo.xml"
+  # 校验结果必须走 stderr：本脚本 stdout 是「产物名单行」契约（见文末 echo），
+  # 上游 $(...) 捕获后写进 GITHUB_OUTPUT——混入 appstreamcli 的 ✔ 行即毁
+  # 输出解析（nightly run 46912791863 实录：✔ 行落进 output 文件无 =/<< 分隔符）
+  appstreamcli validate "$APPDIR/usr/share/metainfo/io.github.cuihairu.memex.metainfo.xml" >&2
 else
   echo "警告：appstreamcli 不可用，跳过元数据校验（CI 中该工具必装）" >&2
 fi

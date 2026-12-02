@@ -264,6 +264,12 @@ jobs:
           # 复用 tar 的 ldd 收集面不做二次扫描；元数据/桌面入口/图标见脚本）
           if [ "${{ matrix.target }}" = "client" ]; then
             appimage=$(bash scripts/nightly/package-client-appimage.sh "dist/$asset" dist)
+            # 单行哨兵：脚本 stdout 一旦混入多行，写进 GITHUB_OUTPUT 的行缺
+            # =/<< 分隔符即毁解析（run 46912791863 实录）——让污染在源头显式失败
+            if [[ "$appimage" == *$'\n'* ]]; then
+              echo "错误：AppImage 脚本 stdout 应只含产物名一行，实际捕获：${appimage}" >&2
+              exit 1
+            fi
             echo "appimage=$appimage" >> "$GITHUB_OUTPUT"
           fi
 
