@@ -102,6 +102,9 @@ elif ! command -v "$APPIMAGETOOL" >/dev/null 2>&1; then
 fi
 OUT_NAME="Memex-${VERSION}-${ARCH}.AppImage"
 # appimagetool 在载荷缺 ELF（结构冒烟）时无法猜测架构——显式传 ARCH
-APPIMAGE_EXTRACT_AND_RUN=1 ARCH="$ARCH" "$APPIMAGETOOL" "$APPDIR" "$OUT/$OUT_NAME"
+# appimagetool 自身 stdout 必须改道 stderr：它会把 argv（"AppDir should be
+# packaged as ..."）echo 到 stdout，其 mksquashfs 子进程统计同样落 stdout——
+# 混进捕获即触发上游单行哨兵（nightly run 46995483010 实录）
+APPIMAGE_EXTRACT_AND_RUN=1 ARCH="$ARCH" "$APPIMAGETOOL" "$APPDIR" "$OUT/$OUT_NAME" >&2
 
 echo "$OUT_NAME"
